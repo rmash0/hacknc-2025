@@ -8,3 +8,8 @@ dependencies = [
     "fastapi>=0.118.3",
     "supabase>=2.22.0",
 ]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+exclude = [".venv"]
