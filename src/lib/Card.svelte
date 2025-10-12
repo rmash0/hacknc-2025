@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import invariant from 'tiny-invariant';
 
-	export let id = (Math.random() + 1).toString(36).substring(7);
-	export let container: HTMLDivElement;
-	export let name = 'card_name';
-	export let content = 'content';
-	export let position = [0, 0];
+	let {
+		id = (Math.random() + 1).toString(36).substring(7),
+		container,
+		deleteCard,
+		trashHovered = false,
+		name = 'card_name',
+		content = 'content'
+	} = $props();
+
+	let position = $state([32, 32]);
 
 	let element: HTMLDivElement;
 	let header: HTMLDivElement;
@@ -25,10 +29,10 @@
 
 				const elementWidth = element.clientWidth;
 				const elementHeight = element.clientHeight;
-				const containerOffsetX = container.offsetLeft;
-				const containerOffsetY = container.offsetTop;
-				const containerWidth = container.clientWidth + containerOffsetX;
-				const containerHeight = container.clientHeight + containerOffsetY;
+				const containerOffsetX = 0;
+				const containerOffsetY = 0;
+				const containerWidth = container.clientWidth + containerOffsetX - 1;
+				const containerHeight = container.clientHeight + containerOffsetY - 1;
 
 				console.log(container);
 				console.log(elementWidth, elementHeight);
@@ -41,13 +45,17 @@
 				if (newX + elementWidth > containerWidth) newX = containerWidth - elementWidth;
 				if (newY + elementHeight > containerHeight) newY = containerHeight - elementHeight;
 
-				element.style.top = newY + 'px';
-				element.style.left = newX + 'px';
+				position[0] = newX;
+				position[1] = newY;
 			}
 
 			function reset() {
 				window.onmousemove = null;
 				window.onmouseup = null;
+
+				if (trashHovered) {
+					deleteCard(id);
+				}
 			}
 
 			window.onmousemove = mouseMoveHandler;
@@ -56,8 +64,10 @@
 	}
 </script>
 
-<div {id} class="card" bind:this={element} style={`left:${position[0]}`}>
-	<div class="header" bind:this={header}>drag me!</div>
+<div {id} class="card" bind:this={element} style={`left:${position[0]}px;top:${position[1]}px`}>
+	<div class="header" bind:this={header}>
+		drag me! <button onclick={() => deleteCard(id)}>delete</button>
+	</div>
 	<p contenteditable="true">
 		{content}
 	</p>
@@ -67,16 +77,26 @@
 	.card {
 		border: 1px solid black;
 		width: max-content;
-		max-width: 24ch;
-		max-height: 24ch;
+		width: 24ch;
+		height: 24ch;
+		aspect-ratio: 1/1;
 		overflow-wrap: break-word;
+		overflow: auto;
 		position: absolute;
 		background: white;
 	}
 
 	.header {
-		cursor: pointer;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		cursor: move;
+		color: #0004;
 		user-select: none;
+		position: sticky;
+		left: 0;
+		right: 0;
+		top: 0;
 	}
 
 	p {

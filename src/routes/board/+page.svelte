@@ -1,35 +1,81 @@
 <script lang="ts">
 	import Card from '$lib/Card.svelte';
+	import addIcon from '$lib/assets/plus-solid-full.svg';
 	import trashIcon from '$lib/assets/trash-solid-full.svg';
 
 	let container: HTMLDivElement;
 
-	const cards = [
+	let cards = $state([
 		{ id: '01', name: 'test', content: 'this is content on the card' },
 		{ id: '02', name: 'test', content: 'this is also content on the card' },
 		{ id: '03', name: 'test', content: 'this is more content on the card' }
-	];
+	]);
+
+	let trashHovered = $state(false);
+
+	function addCard() {
+		cards.push({
+			id: (Math.random() + 1).toString(36).substring(7),
+			name: 'test',
+			content: 'content goes here'
+		});
+	}
+
+	function deleteCard(id: string) {
+		cards = cards.filter((a) => a.id !== id);
+	}
 </script>
 
 <div id="main" bind:this={container}>
 	{#each cards as card (card.id)}
-		<Card id={card.id} name={card.name} content={card.content} {container} />
+		<Card
+			id={card.id}
+			name={card.name}
+			content={card.content}
+			{container}
+			{deleteCard}
+			{trashHovered}
+		/>
 	{/each}
 </div>
 
-<div class="toolbar">
-	<img src={trashIcon} alt="Trash bin" />
+<div id="toolbar">
+	<button onclick={addCard}>
+		<img src={addIcon} alt="Add card" />
+	</button>
+	<img
+		src={trashIcon}
+		alt="Trash bin"
+		onmouseenter={() => (trashHovered = true)}
+		onmouseleave={() => (trashHovered = false)}
+	/>
 </div>
 
 <style>
 	#main {
 		aspect-ratio: 4 / 3;
-		width: 100%;
-		border: 1px solid black;
+		width: 1280px;
+		border: 2px solid black;
+		position: relative;
 	}
 
-	.toolbar,
-	.toolbar > * {
+	#toolbar {
+		position: sticky;
+		display: inline-flex;
+		align-self: end;
+		justify-content: space-between;
+		align-items: center;
+		left: 1em;
+		bottom: 1em;
+		/* width: 100vw; */
+	}
+
+	#toolbar,
+	#toolbar > * {
+		height: 4em;
+	}
+
+	button > img {
 		height: 2em;
 	}
 </style>
