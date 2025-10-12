@@ -1,43 +1,5 @@
 
 [
-<<<<<<< HEAD
-  {
-    "id": "default",
-    "name": "Default"
-  },
-  {
-    "id": "minecraft",
-    "name": "Minecraft"
-  },
-  {
-    "id": "windows95",
-    "name": "Windows 95"
-  },
-  {
-    "id": "typewriter",
-    "name": "Typewriter"
-  },
-  {
-    "id": "bulletinboard",
-    "name": "Bulletin Board"
-  },
-  {
-    "id": "hacker",
-    "name": "Hacker"
-  },
-  {
-    "id": "macintosh-system7",
-    "name": "Macintosh System 7"
-  },
-  {
-    "id": "cursed",
-    "name": "Cursed"
-  },
-  {
-    "id": "chalkboard",
-    "name": "Chalkboard"
-  }
-=======
 	{
 		"id": "default",
 		"name": "Default"
@@ -74,5 +36,4 @@
 		"id": "cursed",
 		"name": "Cursed"
 	}
->>>>>>> main
 ]
