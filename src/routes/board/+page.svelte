@@ -2,6 +2,7 @@
 	import Card from '$lib/Card.svelte';
 	import addIcon from '$lib/assets/plus-solid-full.svg';
 	import trashIcon from '$lib/assets/trash-solid-full.svg';
+	import { onMount } from 'svelte';
 
 	let container: HTMLDivElement;
 
@@ -24,6 +25,17 @@
 	function deleteCard(id: string) {
 		cards = cards.filter((a) => a.id !== id);
 	}
+
+	onMount(() => {
+		document.addEventListener('keydown', escapeCard);
+	});
+
+	function escapeCard(event: KeyboardEvent) {
+		if (event.key == 'Enter' || event.key == 'Escape') {
+			event.preventDefault();
+			(document.activeElement as HTMLElement).blur();
+		}
+	}
 </script>
 
 <div id="main" bind:this={container}>
@@ -43,12 +55,14 @@
 	<button onclick={addCard}>
 		<img src={addIcon} alt="Add card" />
 	</button>
-	<img
-		src={trashIcon}
-		alt="Trash bin"
-		onmouseenter={() => (trashHovered = true)}
-		onmouseleave={() => (trashHovered = false)}
-	/>
+</div>
+
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div id="trash" aria-dropeffect="move" 
+	onmouseenter={() => (trashHovered = true)}
+	onmouseleave={() => (trashHovered = false)}
+>
+	<img src={trashIcon} alt="Trash" />
 </div>
 
 <style>
@@ -57,10 +71,11 @@
 		width: 1280px;
 		border: 2px solid black;
 		position: relative;
+		margin: auto;
 	}
 
 	#toolbar {
-		position: sticky;
+		position: fixed;
 		display: inline-flex;
 		align-self: end;
 		justify-content: space-between;
@@ -70,8 +85,23 @@
 		/* width: 100vw; */
 	}
 
+	#trash {
+		position: fixed;
+		display: inline-flex;
+		align-self: end;
+		justify-content: space-between;
+		align-items: center;
+		right: 1em;
+		bottom: 1em;
+	}
+
 	#toolbar,
 	#toolbar > * {
+		height: 4em;
+	}
+
+	#trash,
+	#trash > * {
 		height: 4em;
 	}
 

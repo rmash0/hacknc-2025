@@ -66,7 +66,7 @@
 
 <div {id} class="card" bind:this={element} style={`left:${position[0]}px;top:${position[1]}px`}>
 	<div class="header" bind:this={header}>
-		drag me! <button onclick={() => deleteCard(id)}>delete</button>
+		Drag me! <button onclick={() => deleteCard(id)}>Delete</button>
 	</div>
 	<p contenteditable="true">
 		{content}
@@ -91,7 +91,7 @@
 		justify-content: space-between;
 		align-items: center;
 		cursor: move;
-		color: #0004;
+		color: rgb(0, 0, 0);
 		user-select: none;
 		position: sticky;
 		left: 0;
