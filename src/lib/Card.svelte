@@ -1,3 +1,5 @@
+<!-- src/lib/Card.svelte -->
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 

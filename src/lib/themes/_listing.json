@@ -6,5 +6,9 @@
 	{
 		"id": "minecraft",
 		"name": "Minecraft"
+	},
+	{
+		"id": "macintosh-system7",
+		"name": "Macintosh System 7"
 	}
 ]
