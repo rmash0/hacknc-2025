@@ -1,0 +1,6 @@
+{
+    "background": "center/cover url(/themes/windows95_background.png)",
+    "canvas-background": "#008080",
+    "canvas-border-image": "url(/themes/windows95_canvas_border.png) 16 / 32px / 32px repeat",
+    "card-border": "4px solid black"
+}
