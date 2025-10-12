@@ -1,3 +1,5 @@
+<!-- src/routes/page.svelte -->
+
 <h1>Welcome to [project name here]</h1>
 
 <form action="">

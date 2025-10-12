@@ -1,3 +1,5 @@
+<!-- src/routes/board/+page.svelte -->
+
 <script lang="ts">
 	import Card from '$lib/Card.svelte';
 	import addIcon from '$lib/assets/plus-solid-full.svg';
