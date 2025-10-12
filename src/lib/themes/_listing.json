@@ -14,5 +14,9 @@
 	{
 		"id": "cursed",
 		"name": "Cursed"
+  },
+  {
+		"id": "chalkboard",
+		"name": "Chalkboard"
 	}
 ]
