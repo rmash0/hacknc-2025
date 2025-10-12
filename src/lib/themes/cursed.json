@@ -1,5 +1,8 @@
 {
-	"audio": {},
+	"audio": {
+		"card-delete": "/themes/cursed_delete.mp3",
+		"theme-change": "/themes/cursed_change.wav"
+	},
 	"css": {
 		"background": "linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 0 0 / 60px 60px, linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 30px 30px / 60px 60px, linear-gradient(magenta, magenta)",
 		"card-border": "heavy groove white",
@@ -9,5 +12,7 @@
 		"text-color": "red",
 		"font-family": "Brush Script MT"
 	},
-	"icons": {}
+	"icons": {
+		"trash": "/themes/cursed_trash.png"
+	}
 }

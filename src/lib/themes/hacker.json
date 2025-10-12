@@ -1,5 +1,8 @@
 {
-    "audio": {},
+    "audio": {
+        "card-delete": "/themes/hacker_delete.mp3",
+        "theme-change": "/themes/hacker_change.mp3"
+    },
     "css": {
         "background": "#252526",
         "canvas-background": "#3e3e42",
@@ -8,5 +11,7 @@
         "card-background": "#2d2d30",
         "text-color": "white"
     },
-    "icons": {}
+    "icons": {
+        "trash": "/themes/hacker_trash.png"
+    }
 }

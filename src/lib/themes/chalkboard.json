@@ -1,5 +1,8 @@
 {
-	"audio": {},
+	"audio": {
+		"card-delete": "/themes/chalkboard_delete.mp3",
+		"theme-change": "/themes/chalkboard_change.mp3"
+	},
 	"css": {
 		"background": "center/cover url(/themes/chalkboard_background.png)",
 		"canvas-background": "#000000",
@@ -11,5 +14,7 @@
 		"header-text-color": "#000000",
 		"text-color": "#ffffff"
 	},
-	"icons": {}
+	"icons": {
+		"trash": "/themes/chalkboard_trash.png"
+	}
 }

@@ -1,5 +1,8 @@
 {
-    "audio": {},
+    "audio": {
+        "card-delete": "/themes/typewriter_delete.mp3",
+        "theme-change": "/themes/typewriter_change.mp3"
+    },
     "css": {
         "background": "center/cover url(/themes/typewriter_background.png)",
         "canvas-background": "center/cover url(/themes/typewriter_canvas_background.png)",
@@ -8,5 +11,7 @@
         "card-border-image": "url(/themes/typewriter_card_border.png) 4 / 8px / 8px repeat",
         "card-background": "white"
     },
-    "icons": {}
+    "icons": {
+        "trash": "/themes/typewriter_trash.png"
+    }
 }
