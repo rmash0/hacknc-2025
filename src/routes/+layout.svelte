@@ -1,6 +1,7 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
 	import settingsIcon from '$lib/assets/gear-solid-full.svg';
+	import themesList from '$lib/themes/_listing.json';
 
 	let { children } = $props();
 
@@ -34,8 +35,9 @@
 <dialog id="settings-modal" bind:this={settingsModal}>
 	<label for="theme">Theme</label>
 	<select id="theme" name="theme" bind:value={theme}>
-		<option value="default">Default</option>
-		<option value="minecraft">Minecraft</option>
+		{#each themesList as theme (theme.id)}
+			<option value={theme.id}>{theme.name}</option>
+		{/each}
 	</select>
 	<button onclick={() => settingsModal.close()}>Close</button>
 </dialog>

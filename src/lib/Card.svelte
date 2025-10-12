@@ -84,7 +84,7 @@
 		overflow-wrap: break-word;
 		overflow: auto;
 		position: absolute;
-		background: lightgrey;
+		background: var(--card-background, lightgrey);
 		margin: 2ch;
 	}
 
