@@ -52,7 +52,12 @@
 
 		display: flex;
 		align-items: center;
-		min-height: 100vh;
+		min-height: 1080px;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;    
 	}
 
 	#settings {
