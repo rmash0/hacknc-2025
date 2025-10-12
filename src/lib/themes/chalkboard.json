@@ -1,11 +1,15 @@
 {
-	"background": "center/cover url(/themes/chalkboard_background.png)",
-	"canvas-background": "#000000",
-	"canvas-border-image": "url(/themes/chalkboard_canvas_border.png) 16 / 32px / 32px repeat",
-	"canvas-shadow": "0 0 2em 3em #0008",
-	"card-border-image": "url(/themes/chalkboard_card_border.png) 4 / 8px / 8px repeat",
-	"card-background": "#000000",
-	"header-background": "#ffffff",
-	"header-text-color": "#000000",
-	"text-color": "#ffffff"
+	"audio": {},
+	"css": {
+		"background": "center/cover url(/themes/chalkboard_background.png)",
+		"canvas-background": "#000000",
+		"canvas-border-image": "url(/themes/chalkboard_canvas_border.png) 16 / 32px / 32px repeat",
+		"canvas-shadow": "0 0 2em 3em #0008",
+		"card-border-image": "url(/themes/chalkboard_card_border.png) 4 / 8px / 8px repeat",
+		"card-background": "#000000",
+		"header-background": "#ffffff",
+		"header-text-color": "#000000",
+		"text-color": "#ffffff"
+	},
+	"icons": {}
 }

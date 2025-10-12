@@ -1,9 +1,13 @@
 {
-	"background": "linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 0 0 / 60px 60px, linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 30px 30px / 60px 60px, linear-gradient(magenta, magenta)",
-	"card-border": "heavy groove white",
-	"card-background": "lime",
-	"canvas-background": "cyan",
-	"canvas-border": "2em ridge blue",
-	"text-color": "red",
-	"font-family": "Brush Script MT"
+	"audio": {},
+	"css": {
+		"background": "linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 0 0 / 60px 60px, linear-gradient(45deg, black 25%, transparent 25%, transparent 75%, black 75%, black) 30px 30px / 60px 60px, linear-gradient(magenta, magenta)",
+		"card-border": "heavy groove white",
+		"card-background": "lime",
+		"canvas-background": "cyan",
+		"canvas-border": "2em ridge blue",
+		"text-color": "red",
+		"font-family": "Brush Script MT"
+	},
+	"icons": {}
 }
