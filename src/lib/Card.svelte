@@ -75,7 +75,8 @@
 
 <style>
 	.card {
-		border: 1px solid black;
+		border: var(--card-border);
+		border-image: var(--card-border-image);
 		width: max-content;
 		width: 24ch;
 		height: 24ch;
@@ -83,7 +84,12 @@
 		overflow-wrap: break-word;
 		overflow: auto;
 		position: absolute;
-		background: white;
+		background: lightgrey;
+		margin: 2ch;
+	}
+
+	p {
+		height: calc(100% - 6ch);
 	}
 
 	.header {
@@ -97,13 +103,10 @@
 		left: 0;
 		right: 0;
 		top: 0;
+		background: #0002;
 	}
 
 	p {
 		margin: 1ch;
-	}
-
-	.header {
-		background: lightgrey;
 	}
 </style>
