@@ -1,4 +1,8 @@
 {
-	"canvas-border": "2px solid black",
-	"card-border": "2px solid black"
+	"audio": {},
+	"css": {
+		"canvas-border": "2px solid black",
+		"card-border": "2px solid black"
+	},
+	"icons": {}
 }

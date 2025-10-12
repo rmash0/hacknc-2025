@@ -1,8 +1,12 @@
 {
-	"background": "#2b8988",
-	"canvas-background": "#ffffff",
-	"canvas-border-image": "url(/themes/macintosh-system7_canvas_border.png) 16 / 32px / 32px repeat",
-	"canvas-shadow": "0 0 2em 3em #0008",
-	"card-border-image": "url(/themes/macintosh-system7_card_border.png) 4 / 8px / 8px repeat",
-	"card-background": "#ffffff"
+	"audio": {},
+	"css": {
+		"background": "#2b8988",
+		"canvas-background": "#ffffff",
+		"canvas-border-image": "url(/themes/macintosh-system7_canvas_border.png) 16 / 32px / 32px repeat",
+		"canvas-shadow": "0 0 2em 3em #0008",
+		"card-border-image": "url(/themes/macintosh-system7_card_border.png) 4 / 8px / 8px repeat",
+		"card-background": "#ffffff"
+	},
+	"icons": {}
 }
