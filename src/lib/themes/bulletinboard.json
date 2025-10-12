@@ -1,6 +1,6 @@
 {
     "background": "center/cover url(/themes/bulletinboard_background.png)",
-    "canvas-background": "lightbrown",
+    "canvas-background": "#c7934e",
     "canvas-border-image": "url(/themes/bulletinboard_canvas_border.png) 16 / 32px / 32px repeat",
     "canvas-shadow": "0 0 2em 3em #0008",
     "card-border-image": "url(/themes/bulletinboard_card_border.png) 4 / 8px / 8px repeat",
