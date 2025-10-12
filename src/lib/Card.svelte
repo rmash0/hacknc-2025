@@ -14,7 +14,7 @@
 		content = 'content'
 	} = $props();
 
-	let position = $state(initPosition || [32, 32]);
+	let position = $state(initPosition || [520, 320]);
 
 	let element: HTMLDivElement;
 	let header: HTMLDivElement;
@@ -37,8 +37,8 @@
 
 				const elementWidth = element.clientWidth;
 				const elementHeight = element.clientHeight;
-				const containerOffsetX = 0;
-				const containerOffsetY = 0;
+				const containerOffsetX = -0.09 * elementWidth;
+				const containerOffsetY = -0.09 * elementHeight;
 				const containerWidth = container.clientWidth + containerOffsetX - 1;
 				const containerHeight = container.clientHeight + containerOffsetY - 1;
 
@@ -76,7 +76,7 @@
 
 <div {id} class="card" bind:this={element} style={`left:${position[0]}px;top:${position[1]}px`}>
 	<div class="header" bind:this={header}>
-		Drag me! <button onclick={() => deleteCard(id)}>Delete</button>
+		Note <button onclick={() => deleteCard(id)}>X</button>
 	</div>
 	<p contenteditable="true" bind:this={paragraph}>
 		{content}
@@ -92,7 +92,7 @@
 		height: 24ch;
 		aspect-ratio: 1/1;
 		overflow-wrap: break-word;
-		overflow: auto;
+		overflow: hidden;
 		position: absolute;
 		background: var(--card-background, lightgrey);
 		color: var(--text-color, black);
@@ -114,6 +114,7 @@
 		left: 0;
 		right: 0;
 		top: 0;
+		padding: 1ch;
 		background: var(--header-background, #0002);
 	}
 

@@ -4,13 +4,16 @@
 	import Card from '$lib/Card.svelte';
 	import addIcon from '$lib/assets/plus-solid-full.svg';
 	import trashIcon from '$lib/assets/trash-solid-full.svg';
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 	import type { PageProps } from '../$types';
 	import { createNote, deleteNote } from '$lib/api';
 
 	let { data }: PageProps = $props();
 
-	console.log(data);
+	let theme = getContext('theme');
+	let themeData = $derived((await import(`$lib/themes/${theme()}.json`))['default']);
+	let themeAudio = $derived(themeData.audio);
+	let themeIcons = $derived(themeData.icons);
 
 	let container: HTMLDivElement = $state();
 
@@ -19,18 +22,24 @@
 	let trashHovered = $state(false);
 
 	async function addCard() {
-		const newNote = await createNote(data.board.id, 'content goes here', 32, 32);
+		const newNote = await createNote(data.board.id, 'content goes here', 520, 320);
 
 		cards.push({
 			id: newNote.id,
 			name: 'test',
-			content: newNote.content
+			content: newNote.content,
+			x: 520,
+			y: 320
 		});
 	}
 
 	async function deleteCard(id: string) {
 		await deleteNote(parseInt(id));
 		cards = cards.filter((a) => a.id !== id);
+
+		if (themeAudio['card-delete']) {
+			new Audio(themeAudio['card-delete']).play();
+		}
 	}
 
 	onMount(() => {
@@ -57,22 +66,22 @@
 			{trashHovered}
 		/>
 	{/each}
+
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div
+		id="trash"
+		aria-dropeffect="move"
+		onmouseenter={() => (trashHovered = true)}
+		onmouseleave={() => (trashHovered = false)}
+	>
+		<img src={themeIcons?.trash || trashIcon} alt="Trash" />
+	</div>
 </div>
 
 <div id="toolbar">
 	<button onclick={addCard}>
 		<img src={addIcon} alt="Add card" />
 	</button>
-</div>
-
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<div
-	id="trash"
-	aria-dropeffect="move"
-	onmouseenter={() => (trashHovered = true)}
-	onmouseleave={() => (trashHovered = false)}
->
-	<img src={trashIcon} alt="Trash" />
 </div>
 
 <style>
@@ -82,9 +91,9 @@
 		border: var(--canvas-border, 2px solid black);
 		border-image: var(--canvas-border-image);
 		background: var(--canvas-background);
+		position: relative;
 		margin: auto;
 		box-shadow: var(--canvas-shadow);
-		flex-shrink: 0;
 	}
 
 	#toolbar {
@@ -99,13 +108,9 @@
 	}
 
 	#trash {
-		position: fixed;
-		display: inline-flex;
-		align-self: end;
-		justify-content: space-between;
-		align-items: center;
-		right: 1em;
-		bottom: 1em;
+		position: absolute;
+		left: 1em;
+		top: 1em;
 	}
 
 	#toolbar,
