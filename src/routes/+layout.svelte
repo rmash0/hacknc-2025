@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '$lib/assets/favicon.ico';
 	import settingsIcon from '$lib/assets/gear-solid-full.svg';
 	import themesList from '$lib/themes/_listing.json';
 	import { setContext } from 'svelte';

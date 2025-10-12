@@ -1,10 +1,15 @@
 {
-    "audio": {},
+    "audio": {
+        "card-delete": "/themes/win95_delete.mp3",
+        "theme-change": "/themes/win95_change.mp3"
+    },
     "css": {
         "background": "center/cover url(/themes/windows95_background.png)",
         "canvas-background": "#008080",
         "canvas-border-image": "url(/themes/windows95_canvas_border.png) 16 / 32px / 32px repeat",
         "card-border": "4px solid black"
     },
-    "icons": {}
+    "icons": {
+        "trash": "/themes/win95_trash.png"
+    }
 }

@@ -1,5 +1,8 @@
 {
-	"audio": {},
+	"audio": {
+		"card-delete": "/themes/macintosh-system7_delete.mp3",
+		"theme-change": "/themes/macintosh-system7_change.wav"
+	},
 	"css": {
 		"background": "#2b8988",
 		"canvas-background": "#ffffff",
@@ -8,5 +11,7 @@
 		"card-border-image": "url(/themes/macintosh-system7_card_border.png) 4 / 8px / 8px repeat",
 		"card-background": "#ffffff"
 	},
-	"icons": {}
+	"icons": {
+		"trash": "/themes/macintosh-system7_trash.png"
+	}
 }

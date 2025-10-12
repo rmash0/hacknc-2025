@@ -1,5 +1,8 @@
 {
-    "audio": {},
+    "audio": {
+        "card-delete": "/themes/bulletinboard_delete.mp3",
+        "theme-change": "/themes/bulletinboard_change.mp3"
+    },
     "css": {
         "background": "center/cover url(/themes/bulletinboard_background.png)",
         "canvas-background": "#c7934e",
@@ -8,5 +11,7 @@
         "card-border-image": "url(/themes/bulletinboard_card_border.png) 4 / 8px / 8px repeat",
         "card-background": "lightyellow"
     },
-    "icons": {}
+    "icons": {
+        "trash": "/themes/bulletinboard_trash.png"
+    }
 }
