@@ -1,3 +1,5 @@
+<!-- src/lib/Card.svelte -->
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 
@@ -85,6 +87,7 @@
 		overflow: auto;
 		position: absolute;
 		background: var(--card-background, lightgrey);
+		color: var(--text-color, black);
 		margin: 2ch;
 	}
 
@@ -97,13 +100,13 @@
 		justify-content: space-between;
 		align-items: center;
 		cursor: move;
-		color: rgb(0, 0, 0);
+		color: var(--header-text-color, var(--text-color, black));
 		user-select: none;
 		position: sticky;
 		left: 0;
 		right: 0;
 		top: 0;
-		background: #0002;
+		background: var(--header-background, #0002);
 	}
 
 	p {

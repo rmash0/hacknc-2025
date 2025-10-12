@@ -22,5 +22,17 @@
 	{
 		"id": "hacker",
 		"name": "Hacker"
+	},
+	{
+		"id": "macintosh-system7",
+		"name": "Macintosh System 7"
+	},
+	{
+		"id": "cursed",
+		"name": "Cursed"
+  	},
+  	{
+		"id": "chalkboard",
+		"name": "Chalkboard"
 	}
 ]
