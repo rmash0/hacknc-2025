@@ -1,24 +1,30 @@
 <!-- src/lib/Card.svelte -->
 
 <script lang="ts">
-	import { getContext, onMount } from 'svelte';
+	import { onMount } from 'svelte';
+	import { updateNote } from './api';
 
 	let {
-		id = (Math.random() + 1).toString(36).substring(7),
+		id,
 		container,
 		deleteCard,
 		trashHovered = false,
+		initPosition,
 		name = 'card_name',
 		content = 'content'
 	} = $props();
 
-	let position = $state([520, 320]);
+	let position = $state(initPosition || [520, 320]);
 
 	let element: HTMLDivElement;
 	let header: HTMLDivElement;
+	let paragraph: HTMLParagraphElement;
 
 	onMount(() => {
 		draggable(element);
+		paragraph.addEventListener('focusout', (e) => {
+			updateNote(id, { content: paragraph.textContent });
+		});
 	});
 
 	function draggable(element: HTMLDivElement) {
@@ -58,6 +64,8 @@
 
 				if (trashHovered) {
 					deleteCard(id);
+				} else {
+					updateNote(id, { x: position[0], y: position[1] });
 				}
 			}
 
@@ -71,7 +79,7 @@
 	<div class="header" bind:this={header}>
 		Note <button onclick={() => deleteCard(id)}>X</button>
 	</div>
-	<p contenteditable="true">
+	<p contenteditable="true" bind:this={paragraph}>
 		{content}
 	</p>
 </div>

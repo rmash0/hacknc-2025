@@ -1,17 +1,77 @@
 <!-- src/routes/page.svelte -->
 
-<h1>Welcome to [project name here]</h1>
+<script lang="ts">
+	import { createBoard } from '$lib/api';
+	import { onMount } from 'svelte';
 
-<form action="">
-	<label
-		>Board Name
-		<input type="text" name="name" />
-	</label>
+	let form: HTMLFormElement;
+	let submit: HTMLButtonElement;
+	let buttonContent = $state('Create Board');
 
-	<label>
-		Private?
-		<input type="checkbox" name="private" />
-	</label>
+	onMount(() => {
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
 
-	<button type="submit">Create Board</button>
-</form>
+			const [boardName, boardPassword, boardPrivate] = form.elements;
+
+			const data = {
+				name: (boardName as HTMLInputElement).value,
+				password: (boardPassword as HTMLInputElement).value ?? null,
+				private: (boardPrivate as HTMLInputElement).checked
+			};
+
+			submit.disabled = true;
+			buttonContent = 'Creating…';
+
+			const response = createBoard(data.name, data.private, data.password)
+				.then((res) => {
+					submit.disabled = false;
+					submit.onclick = () => {
+						location.href = '/board/' + res.id;
+					};
+					buttonContent = `Board ${res.id} created! Click to continue…`;
+				})
+				.catch((e) => {
+					console.error(e);
+					buttonContent = 'Something went wrong!';
+				});
+		});
+	});
+</script>
+
+<main>
+	<h1>Welcome to RetroBoards</h1>
+
+	<form action="#" bind:this={form}>
+		<label
+			>Board Name
+			<input type="text" name="board-name" required />
+		</label>
+
+		<label
+			>Password?
+			<input type="password" name="board-password" />
+		</label>
+
+		<label>
+			Private?
+			<input type="checkbox" name="board-private" />
+		</label>
+
+		<button bind:this={submit} type="submit">{buttonContent}</button>
+	</form>
+</main>
+
+<style>
+	main,
+	form {
+		display: flex;
+		flex-direction: column;
+	}
+
+	main {
+		padding: 4ch;
+		background: #fffb;
+		backdrop-filter: blur(8px);
+	}
+</style>
