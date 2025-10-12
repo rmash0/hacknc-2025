@@ -68,7 +68,7 @@
 
 <div {id} class="card" bind:this={element} style={`left:${position[0]}px;top:${position[1]}px`}>
 	<div class="header" bind:this={header}>
-		Drag me! <button onclick={() => deleteCard(id)}>Delete</button>
+		Note <button onclick={() => deleteCard(id)}>X</button>
 	</div>
 	<p contenteditable="true">
 		{content}
@@ -106,6 +106,7 @@
 		left: 0;
 		right: 0;
 		top: 0;
+		padding: 1ch;
 		background: var(--header-background, #0002);
 	}
 

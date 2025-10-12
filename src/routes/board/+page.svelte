@@ -9,9 +9,7 @@
 	let container: HTMLDivElement;
 
 	let cards = $state([
-		{ id: '01', name: 'test', content: 'this is content on the card' },
-		{ id: '02', name: 'test', content: 'this is also content on the card' },
-		{ id: '03', name: 'test', content: 'this is more content on the card' }
+		{ id: '01', name: 'default', content: 'type your note here' },
 	]);
 
 	let trashHovered = $state(false);
@@ -19,8 +17,8 @@
 	function addCard() {
 		cards.push({
 			id: (Math.random() + 1).toString(36).substring(7),
-			name: 'test',
-			content: 'content goes here'
+			name: 'default',
+			content: 'type your note here'
 		});
 	}
 
