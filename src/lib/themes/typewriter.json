@@ -1,0 +1,8 @@
+{
+    "background": "center/cover url(/themes/typewriter_background.png)",
+    "canvas-background": "center/cover url(/themes/typewriter_canvas_background.png)",
+    "canvas-border-image": "url(/themes/typewriter_canvas_border.png) 16 /32px /32px repeat",
+    "canvas-shadow": "0 0 2em 3em #0008",
+    "card-border-image": "url(/themes/typewriter_card_border.png) 4 / 8px / 8px repeat",
+    "card-background": "white"
+}
