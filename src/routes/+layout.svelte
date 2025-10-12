@@ -48,6 +48,7 @@
 	:global(body) {
 		background: var(--background, white);
 		image-rendering: pixelated;
+		font-family: var(--font-family, serif);
 
 		display: flex;
 		align-items: center;
