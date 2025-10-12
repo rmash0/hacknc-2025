@@ -58,7 +58,9 @@
 </div>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div id="trash" aria-dropeffect="move" 
+<div
+	id="trash"
+	aria-dropeffect="move"
 	onmouseenter={() => (trashHovered = true)}
 	onmouseleave={() => (trashHovered = false)}
 >
@@ -69,9 +71,12 @@
 	#main {
 		aspect-ratio: 4 / 3;
 		width: 1280px;
-		border: 2px solid black;
+		border: var(--canvas-border, 2px solid black);
+		border-image: var(--canvas-border-image);
+		background: var(--canvas-background);
 		position: relative;
 		margin: auto;
+		box-shadow: var(--canvas-shadow);
 	}
 
 	#toolbar {
