@@ -1,7 +1,7 @@
 <!-- src/lib/Card.svelte -->
 
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 
 	let {
 		id = (Math.random() + 1).toString(36).substring(7),

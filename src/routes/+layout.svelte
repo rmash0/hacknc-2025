@@ -2,24 +2,31 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import settingsIcon from '$lib/assets/gear-solid-full.svg';
 	import themesList from '$lib/themes/_listing.json';
+	import { setContext } from 'svelte';
 
 	let { children } = $props();
 
 	let settingsModal: HTMLDialogElement;
 
 	let theme = $state('default');
+	setContext('theme', () => theme);
+
 	let themeData = $derived((await import(`$lib/themes/${theme}.json`))['default']);
-	let themeVars = $derived(
-		Object.entries(themeData)
+
+	let themeCSS = $derived(
+		Object.entries(themeData.css)
 			.map(([key, value]) => `--${key}: ${value}`)
 			.join(';')
 	);
 
-	$effect(() => {
-		document.documentElement.style = themeVars;
-	});
+	let themeAudio = $derived(themeData.audio);
 
-	$inspect(themeData, themeVars);
+	$effect(() => {
+		document.documentElement.style = themeCSS;
+		if (themeAudio['theme-change']) {
+			new Audio(themeAudio['theme-change']).play();
+		}
+	});
 </script>
 
 <svelte:head>

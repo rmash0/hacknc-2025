@@ -4,7 +4,14 @@
 	import Card from '$lib/Card.svelte';
 	import addIcon from '$lib/assets/plus-solid-full.svg';
 	import trashIcon from '$lib/assets/trash-solid-full.svg';
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
+
+	let theme = getContext('theme');
+	let themeData = $derived((await import(`$lib/themes/${theme()}.json`))['default']);
+	let themeAudio = $derived(themeData.audio);
+	let themeIcons = $derived(themeData.icons);
+
+	$inspect(themeData);
 
 	let container: HTMLDivElement;
 
@@ -24,6 +31,9 @@
 
 	function deleteCard(id: string) {
 		cards = cards.filter((a) => a.id !== id);
+		if (themeAudio['card-delete']) {
+			new Audio(themeAudio['card-delete']).play();
+		}
 	}
 
 	onMount(() => {
@@ -56,7 +66,7 @@
 		onmouseenter={() => (trashHovered = true)}
 		onmouseleave={() => (trashHovered = false)}
 	>
-		<img src={trashIcon} alt="Trash" />
+		<img src={themeIcons?.trash || trashIcon} alt="Trash" />
 	</div>
 </div>
 
@@ -65,7 +75,6 @@
 		<img src={addIcon} alt="Add card" />
 	</button>
 </div>
-
 
 <style>
 	#main {
