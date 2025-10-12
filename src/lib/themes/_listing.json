@@ -6,5 +6,21 @@
 	{
 		"id": "minecraft",
 		"name": "Minecraft"
+	},
+	{
+		"id": "windows95",
+		"name": "Windows 95"
+	},
+	{
+		"id": "typewriter",
+		"name": "Typewriter"
+	},
+	{
+		"id": "bulletinboard",
+		"name": "Bulletin Board"
+	},
+	{
+		"id": "hacker",
+		"name": "Hacker"
 	}
 ]
