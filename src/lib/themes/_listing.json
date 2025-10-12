@@ -10,5 +10,9 @@
 	{
 		"id": "macintosh-system7",
 		"name": "Macintosh System 7"
+	},
+	{
+		"id": "chalkboard",
+		"name": "Chalkboard"
 	}
 ]
