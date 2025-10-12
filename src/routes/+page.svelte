@@ -43,15 +43,17 @@
 	<h1>Welcome to RetroBoards</h1>
 
 	<form action="#" bind:this={form}>
-		<label
-			>Board Name
-			<input type="text" name="board-name" required />
-		</label>
+		<!-- <div class="inputs"> -->
+			<label
+				>Board Name:
+				<input type="text" name="board-name" required />
+			</label>
 
-		<label
-			>Password?
-			<input type="password" name="board-password" />
-		</label>
+			<label
+				>Password:
+				<input type="password" name="board-password" />
+			</label>
+		<!-- </div> -->
 
 		<label>
 			Private?
@@ -67,11 +69,28 @@
 	form {
 		display: flex;
 		flex-direction: column;
+		gap: 1ch;
+		margin: auto;
 	}
 
 	main {
 		padding: 4ch;
 		background: #fffb;
 		backdrop-filter: blur(8px);
+		display: center;
+		margin: auto;
+	}
+
+	label:has(input[type="text"]), label:has(input[type="password"]) {
+	  display: flex;
+		gap: 1ch;
+	}
+
+	input {
+	 flex-grow: 1;
+	}
+
+	button {
+		padding: 1ch;
 	}
 </style>
