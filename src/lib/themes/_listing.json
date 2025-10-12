@@ -4,35 +4,35 @@
 		"name": "Default"
 	},
 	{
-		"id": "minecraft",
-		"name": "Minecraft"
-	},
-	{
 		"id": "windows95",
 		"name": "Windows 95"
-	},
-	{
-		"id": "typewriter",
-		"name": "Typewriter"
-	},
-	{
-		"id": "bulletinboard",
-		"name": "Bulletin Board"
-	},
-	{
-		"id": "hacker",
-		"name": "Hacker"
 	},
 	{
 		"id": "macintosh-system7",
 		"name": "Macintosh System 7"
 	},
 	{
-		"id": "cursed",
-		"name": "Cursed"
-  	},
-  	{
+		"id": "minecraft",
+		"name": "Minecraft"
+	},
+	{
+		"id": "bulletinboard",
+		"name": "Bulletin Board"
+	},
+	{
 		"id": "chalkboard",
 		"name": "Chalkboard"
+	},
+	{
+		"id": "typewriter",
+		"name": "Typewriter"
+	},
+	{
+		"id": "hacker",
+		"name": "Hacker"
+	},
+	{
+		"id": "cursed",
+		"name": "Cursed"
 	}
 ]
