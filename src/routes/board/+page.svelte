@@ -59,22 +59,21 @@
 			{trashHovered}
 		/>
 	{/each}
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div
+		id="trash"
+		aria-dropeffect="move"
+		onmouseenter={() => (trashHovered = true)}
+		onmouseleave={() => (trashHovered = false)}
+	>
+		<img src={themeIcons?.trash || trashIcon} alt="Trash" />
+	</div>
 </div>
 
 <div id="toolbar">
 	<button onclick={addCard}>
 		<img src={addIcon} alt="Add card" />
 	</button>
-</div>
-
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<div
-	id="trash"
-	aria-dropeffect="move"
-	onmouseenter={() => (trashHovered = true)}
-	onmouseleave={() => (trashHovered = false)}
->
-	<img src={themeIcons?.trash || trashIcon} alt="Trash" />
 </div>
 
 <style>
@@ -101,13 +100,9 @@
 	}
 
 	#trash {
-		position: fixed;
-		display: inline-flex;
-		align-self: end;
-		justify-content: space-between;
-		align-items: center;
-		right: 1em;
-		bottom: 1em;
+		position: absolute;
+		left: 1em;
+		top: 1em;
 	}
 
 	#toolbar,

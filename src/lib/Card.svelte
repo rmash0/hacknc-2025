@@ -12,7 +12,7 @@
 		content = 'content'
 	} = $props();
 
-	let position = $state([32, 32]);
+	let position = $state([520, 320]);
 
 	let element: HTMLDivElement;
 	let header: HTMLDivElement;
@@ -31,8 +31,8 @@
 
 				const elementWidth = element.clientWidth;
 				const elementHeight = element.clientHeight;
-				const containerOffsetX = 0;
-				const containerOffsetY = 0;
+				const containerOffsetX = -0.09 * elementWidth;
+				const containerOffsetY = -0.09 * elementHeight;
 				const containerWidth = container.clientWidth + containerOffsetX - 1;
 				const containerHeight = container.clientHeight + containerOffsetY - 1;
 
@@ -84,7 +84,7 @@
 		height: 24ch;
 		aspect-ratio: 1/1;
 		overflow-wrap: break-word;
-		overflow: auto;
+		overflow: hidden;
 		position: absolute;
 		background: var(--card-background, lightgrey);
 		color: var(--text-color, black);
