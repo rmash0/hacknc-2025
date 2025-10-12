@@ -37,8 +37,9 @@
 
 				const elementWidth = element.clientWidth;
 				const elementHeight = element.clientHeight;
-				const containerOffsetX = -0.09 * elementWidth;
-				const containerOffsetY = -0.09 * elementHeight;
+				const borderWidth = parseInt(getComputedStyle(element).borderWidth);
+				const containerOffsetX = -0.085 * elementWidth - borderWidth;
+				const containerOffsetY = -0.085 * elementHeight - borderWidth;
 				const containerWidth = container.clientWidth + containerOffsetX - 1;
 				const containerHeight = container.clientHeight + containerOffsetY - 1;
 
