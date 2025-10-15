@@ -40,6 +40,7 @@
 </script>
 
 <main>
+	<img src="/logo.png">
 	<h1>Welcome to RetroBoards</h1>
 
 	<form action="#" bind:this={form}>
@@ -78,6 +79,12 @@
 		background: #fffb;
 		backdrop-filter: blur(8px);
 		display: center;
+		margin: auto;
+	}
+
+	img {
+		height: 50%;
+		width: auto;
 		margin: auto;
 	}
 
